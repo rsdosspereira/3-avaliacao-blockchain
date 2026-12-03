@@ -2,10 +2,10 @@
 **Prova Prática 2: Criação de um Novo Token ERC-20 na Blockchain Ethereum**
 
 - **Disciplina:** Blockchain, Smart Contracts e Web3
-- **Autor(es):** [SEU NOME / DUPLA]
-- **Instituição / Curso:** [SUA INSTITUIÇÃO / CURSO]
+- **Autor:** Rubens Soares dos Santos Pereira
+- **Instituição / Curso:** Universidade Estadual do Piauí (UESPI) — Bacharelado em Ciência da Computação
 - **Data:** Dezembro de 2026
-- **Repositório GitHub:** `[LINK_DO_REPOSITORIO_GITHUB]`
+- **Repositório GitHub:** https://github.com/rsdosspereira/3-avaliacao-blockchain
 - **Contrato (Ethereum Sepolia):** `0x9B5A16E90ecf29774D454B945504999065f71207`
 - **Hash do Deploy:** `0xca8bacfe1298908595737628ff7bb976cf10485c5fa824f66ef34dbfaf386e53`
 - **Link Etherscan:** https://sepolia.etherscan.io/address/0x9B5A16E90ecf29774D454B945504999065f71207

@@ -19,6 +19,15 @@ frontend/dist/
 .venv/
 __pycache__/
 
+# LaTeX arquivos auxiliares
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
 # Sistema operacional e editores
 .DS_Store
 Thumbs.db

@@ -1,0 +1,360 @@
+\documentclass[12pt,a4paper]{article}
+
+% ==============================================================================
+% CONFIGURAÇÕES ABNT (NBR 14724)
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{mathptmx} % Fonte Times (padrão ABNT)
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=3cm,
+    left=3cm,
+    bottom=2cm,
+    right=2cm
+}
+\usepackage{setspace}
+\onehalfspacing % Espaçamento 1,5 entre linhas
+
+\usepackage{indentfirst} % Indenta o primeiro parágrafo após títulos
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\emergencystretch=3em % Evita estouro de margem direita com identificadores técnicos longos
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{caption}
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering,
+    skip=6pt
+}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{listings}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.\do\_}
+\usepackage[hidelinks]{hyperref}
+
+% Numeração de páginas no canto superior direito (padrão ABNT)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+% Formatação de seções (ABNT NBR 6024)
+\titleformat{\section}{\normalfont\normalsize\bfseries\uppercase}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% Estilo para código Solidity
+\definecolor{codebg}{RGB}{246,248,250}
+\definecolor{codecomment}{RGB}{90,105,120}
+\definecolor{codekw}{RGB}{30,64,175}
+\definecolor{codestr}{RGB}{21,128,61}
+
+\lstdefinelanguage{Solidity}{
+    keywords={pragma, solidity, import, contract, is, uint256, address, bool, mapping, event, constructor, function, public, internal, view, returns, override, require, emit, constant, indexed},
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+}
+
+\lstset{
+    language=Solidity,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecomment}\itshape,
+    stringstyle=\color{codestr},
+    frame=single,
+    rulecolor=\color{black!20},
+    breaklines=true,
+    tabsize=4,
+    showstringspaces=false,
+    captionpos=b,
+    xleftmargin=0.4cm,
+    xrightmargin=0.4cm
+}
+
+\begin{document}
+
+% ==============================================================================
+% CAPA (ABNT NBR 14724)
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    {\normalsize\bfseries UNIVERSIDADE ESTADUAL DO PIAUÍ -- UESPI\par}
+    {\normalsize\bfseries BACHARELADO EM CIÊNCIA DA COMPUTAÇÃO\par}
+    \vspace{2.5cm}
+
+    {\normalsize\bfseries RUBENS SOARES DOS SANTOS PEREIRA\par}
+    \vspace{3.2cm}
+
+    {\large\bfseries RELATÓRIO TÉCNICO: DESENVOLVIMENTO E IMPLANTAÇÃO DO TOKEN ERC-20 ACADCOIN (ACAD) NA BLOCKCHAIN ETHEREUM\par}
+    \vspace{1.2cm}
+
+    \begin{flushright}
+        \begin{minipage}{0.55\textwidth}
+            \small\singlespacing
+            Relatório técnico apresentado à disciplina de \textbf{Blockchain, Smart Contracts e Web3} do curso de Bacharelado em Ciência da Computação da Universidade Estadual do Piauí (UESPI), como requisito avaliativo da Prova Prática 2.
+        \end{minipage}
+    \end{flushright}
+
+    \vfill
+    {\normalsize\bfseries PIAUÍ\par}
+    {\normalsize\bfseries 2026\par}
+\end{titlepage}
+
+% Reinicia contagem de página na primeira folha textual (padrão ABNT: capa não conta, mas manteremos numeração limpa a partir da p. 2)
+\setcounter{page}{2}
+
+% ==============================================================================
+% RESUMO E FICHA TÉCNICA
+% ==============================================================================
+\begin{center}
+    {\normalsize\bfseries RESUMO}
+\end{center}
+\vspace{0.2cm}
+
+\noindent Este relatório técnico documenta a concepção, implementação, verificação e implantação real do \textbf{AcadCoin (ACAD)}, um token digital fungível desenvolvido no padrão ERC-20 sobre a Ethereum Virtual Machine (EVM). O projeto foi estruturado com propósito real voltado ao ecossistema universitário, utilizando contratos auditados da OpenZeppelin v5 em Solidity 0.8.24 com quatro funcionalidades extras (emissão controlada via \textit{Mint} com teto máximo, queima voluntária via \textit{Burn}, pausa emergencial via \textit{Pause/Unpause} e controle de contas via \textit{Blacklist}). O contrato foi validado com 11 testes unitários automatizados no Hardhat, implantado na testnet \textit{Ethereum Sepolia} e integrado a um dashboard Web3 em React, Vite, Tailwind CSS e ethers.js v6 conectado à carteira MetaMask.
+
+\vspace{0.3cm}
+\noindent \textbf{Palavras-chave:} Blockchain. Ethereum. ERC-20. Smart Contracts. Solidity. Web3.
+
+\vspace{0.5cm}
+
+\begin{table}[h!]
+    \centering
+    \caption{Ficha técnica da implantação do contrato AcadCoin (ACAD) na testnet Ethereum Sepolia}
+    \small\singlespacing
+    \begin{tabularx}{\textwidth}{@{}l X@{}}
+        \toprule
+        \textbf{Parâmetro} & \textbf{Valor} \\
+        \midrule
+        Token / Símbolo & AcadCoin (\texttt{ACAD}) -- Padrão ERC-20 (OpenZeppelin v5) \\
+        Rede Blockchain & Ethereum Sepolia (\texttt{Chain ID: 11155111}) \\
+        Endereço do Contrato & \texttt{\scriptsize 0x9B5A16E90ecf29774D454B945504999065f71207} \\
+        Hash do Deploy & \texttt{\scriptsize 0xca8bacfe1298908595737628ff7bb976cf10485c5fa824f66ef34dbfaf386e53} \\
+        Bloco de Confirmação & \texttt{12263523} \\
+        Explorador (Etherscan) & \href{https://sepolia.etherscan.io/address/0x9B5A16E90ecf29774D454B945504999065f71207}{\texttt{\scriptsize https://sepolia.etherscan.io/address/\newline 0x9B5A16E90ecf29774D454B945504999065f71207}} \\
+        Repositório GitHub & \href{https://github.com/rsdosspereira/3-avaliacao-blockchain}{\texttt{\scriptsize https://github.com/rsdosspereira/3-avaliacao-blockchain}} \\
+        \bottomrule
+    \end{tabularx}
+    \par\vspace{4pt}
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+% ==============================================================================
+% 1. INTRODUÇÃO
+% ==============================================================================
+\section{Introdução}
+
+A tecnologia \textit{blockchain} e os contratos inteligentes (\textit{smart contracts}) possibilitam a criação de ativos digitais programáveis, transparentes e auditáveis sem a necessidade de intermediários centralizados. No ecossistema Ethereum, o padrão \textbf{ERC-20} (EIP-20) consolidou-se como a interface de referência para tokens fungíveis, garantindo interoperabilidade nativa com carteiras como a MetaMask, exploradores de blocos como o Etherscan e aplicações descentralizadas (dApps).
+
+Neste contexto, o presente trabalho apresenta o desenvolvimento completo do \textbf{AcadCoin (ACAD)}, um token ERC-20 original concebido para o ambiente universitário. Seu objetivo é incentivar e gamificar o engajamento estudantil em atividades acadêmicas --- como semanas científicas, palestras, monitorias, grupos de pesquisa e devolução pontual na biblioteca --- por meio de recompensas digitais rastreáveis \textit{on-chain}. Além do contrato inteligente, o projeto integra um painel Web3 moderno para consulta de saldos, transferências, queima de tokens e gestão administrativa em tempo real.
+
+% ==============================================================================
+% 2. TOKENOMICS
+% ==============================================================================
+\section{Tokenomics}
+
+O modelo econômico do AcadCoin foi projetado para equilibrar a emissão de incentivos acadêmicos com mecanismos de controle inflacionário e utilidade prática dentro do campus.
+
+\subsection{Parâmetros Econômicos e Utilidade}
+
+\begin{itemize}
+    \item \textbf{Nome e Símbolo:} AcadCoin (\texttt{ACAD}), com \textbf{18 casas decimais} (padrão EVM).
+    \item \textbf{Supply Inicial (\texttt{INITIAL\_SUPPLY}):} \texttt{1.000.000 ACAD}, cunhados no construtor para a carteira tesouraria/administradora (\texttt{owner}).
+    \item \textbf{Teto Máximo (\texttt{MAX\_SUPPLY}):} \texttt{10.000.000 ACAD}, constante imutável que limita novas emissões (\textit{mint}) e previne inflação irrestrita.
+    \item \textbf{Utilidade Acadêmica:} Bonificação por participação em eventos, hackathons e monitorias; incentivos de uso responsável da biblioteca e laboratórios; e premiação em projetos de pesquisa e extensão.
+    \item \textbf{Mecanismo Deflacionário (\textit{Burn}):} Ao resgatar benefícios institucionais (brindes, inscrições ou certificados especiais), o estudante queima seus tokens via função \texttt{burn}, reduzindo permanentemente o \texttt{totalSupply} em circulação.
+\end{itemize}
+
+\subsection{Distribuição Planejada do Supply Inicial}
+
+A Tabela~\ref{tab:distribuicao} detalha a alocação planejada para o supply inicial de \texttt{1.000.000 ACAD}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Distribuição planejada do supply inicial do AcadCoin (1.000.000 ACAD)}
+    \label{tab:distribuicao}
+    \small\singlespacing
+    \begin{tabularx}{\textwidth}{@{}p{4.6cm}cc X@{}}
+        \toprule
+        \textbf{Alocação} & \textbf{\%} & \textbf{ACAD} & \textbf{Finalidade} \\
+        \midrule
+        Fundo de Recompensas Acadêmicas & 45\% & 450.000 & Eventos, palestras, hackathons e monitorias \\
+        Programa Biblioteca \& Campus & 25\% & 250.000 & Incentivos de biblioteca e laboratórios \\
+        Pesquisa \& Extensão & 20\% & 200.000 & Premiações científicas e projetos estudantis \\
+        Reserva Institucional & 10\% & 100.000 & Tesouraria, operação e parcerias \\
+        \midrule
+        \textbf{Total Inicial} & \textbf{100\%} & \textbf{1.000.000} & \textbf{Supply inicial cunhado no deploy} \\
+        \bottomrule
+    \end{tabularx}
+    \par\vspace{4pt}
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{table}
+
+% ==============================================================================
+% 3. ARQUITETURA DA SOLUÇÃO
+% ==============================================================================
+\section{Arquitetura da Solução}
+
+A solução segue uma arquitetura Web3 em três camadas desacopladas, separando a interface de usuário, a lógica de negócio imutável e a camada de consenso da blockchain:
+
+\begin{enumerate}
+    \item \textbf{Frontend Web3 (React + Vite + Tailwind CSS + ethers.js v6):} Aplicação responsiva que se conecta à extensão \textbf{MetaMask} via provedor EIP-1193 (\texttt{window.ethereum}). O dashboard detecta automaticamente a rede conectada, oferece troca rápida para a \textit{Ethereum Sepolia}, permite importar o token \texttt{ACAD} na carteira (\texttt{wallet\_watchAsset}) e exibe indicadores em tempo real (saldo, supply circulante, progresso em relação ao teto máximo, status de pausa e status de blacklist), além de formulários de transferência, queima e painel administrativo exclusivo do \texttt{owner}.
+    \item \textbf{Smart Contract (Solidity 0.8.24 + OpenZeppelin v5):} Contrato \texttt{AcadCoin.sol} que herda os módulos auditados \texttt{ERC20}, \texttt{ERC20Burnable}, \texttt{ERC20Pausable} e \texttt{Ownable}. Implementa explicitamente \texttt{constructor}, \texttt{mapping(address => bool) public blacklisted}, validações \texttt{require} e funções públicas obrigatórias (\texttt{balanceOf}, \texttt{transfer}, \texttt{totalSupply}) somadas às quatro funcionalidades extras (\texttt{mint}, \texttt{burn}, \texttt{pause/unpause} e \texttt{setBlacklist}).
+    \item \textbf{Blockchain (Ethereum Sepolia + Etherscan):} Responsável pela execução determinística da EVM, persistência imutável dos saldos e transparência pública das transações e eventos emitidos (\texttt{Transfer}, \texttt{TokensMinted} e \texttt{BlacklistUpdated}).
+\end{enumerate}
+
+\subsection{Núcleo de Segurança do Smart Contract}
+
+Na versão 5 da biblioteca OpenZeppelin, todas as movimentações de saldo (\textit{transfer}, \textit{mint} e \textit{burn}) convergem para o hook interno \texttt{\_update}. A Listagem~\ref{lst:update} ilustra como a sobrescrita desse hook garante que nenhuma operação viole as regras de pausa emergencial ou de blacklist, somada à proteção contra auto-bloqueio do administrador.
+
+\begin{lstlisting}[caption={Controle centralizado de blacklist e pausa no contrato AcadCoin.sol},label={lst:update}]
+mapping(address => bool) public blacklisted;
+
+function setBlacklist(address account, bool status) public onlyOwner {
+    require(account != address(0), "AcadCoin: endereco invalido");
+    require(account != owner(), "AcadCoin: nao e possivel bloquear o owner");
+    blacklisted[account] = status;
+    emit BlacklistUpdated(account, status);
+}
+
+function _update(address from, address to, uint256 value)
+    internal
+    override(ERC20, ERC20Pausable)
+{
+    require(!blacklisted[from], "AcadCoin: remetente bloqueado na blacklist");
+    require(!blacklisted[to], "AcadCoin: destinatario bloqueado na blacklist");
+    super._update(from, to, value);
+}
+\end{lstlisting}
+
+Entre as boas práticas adicionais adotadas destacam-se: uso de Solidity \texttt{\^{}0.8.24} (proteção nativa contra \textit{overflow/underflow}), otimização do compilador (\texttt{runs: 200}), controle de acesso estrito (\texttt{onlyOwner}) e isolamento de chaves privadas via arquivo \texttt{.env} bloqueado no \texttt{.gitignore}.
+
+% ==============================================================================
+% 4. ANÁLISE DE CUSTOS (GAS)
+% ==============================================================================
+\section{Análise de Custos (Gas)}
+
+A eficiência energética e financeira do contrato foi avaliada por meio do \textbf{Hardhat Gas Reporter} utilizando o compilador \texttt{solc 0.8.24} com otimizador habilitado (\texttt{runs: 200}). A Tabela~\ref{tab:gas} consolida o consumo de Gas medido para o deploy e para cada método transacional do contrato.
+
+\begin{table}[h!]
+    \centering
+    \caption{Consumo de Gas medido no contrato AcadCoin (solc 0.8.24, optimizer runs: 200)}
+    \label{tab:gas}
+    \small\singlespacing
+    \begin{tabularx}{\textwidth}{@{}lccc X@{}}
+        \toprule
+        \textbf{Operação} & \textbf{Mín.} & \textbf{Máx.} & \textbf{Médio} & \textbf{Observação Técnica} \\
+        \midrule
+        Deploy (\texttt{AcadCoin}) & -- & -- & \textbf{1.082.629} & 3,6\% do limite de bloco (30M gas) \\
+        \texttt{transfer} & 53.452 & 58.252 & \textbf{57.452} & 1ª transferência inicializa slot de storage \\
+        \texttt{mint} & -- & -- & \textbf{60.228} & Valida \texttt{MAX\_SUPPLY}, blacklist e evento \\
+        \texttt{burn} & -- & -- & \textbf{40.572} & Reduz saldo do titular e \texttt{totalSupply} \\
+        \texttt{setBlacklist} & 26.163 & 48.075 & \textbf{40.771} & 48k ao ativar bloqueio / 26k ao remover \\
+        \texttt{pause} & -- & -- & \textbf{27.787} & Ativa estado de emergência \texttt{Pausable} \\
+        \texttt{unpause} & -- & -- & \textbf{27.742} & Retoma operações normais do token \\
+        \bottomrule
+    \end{tabularx}
+    \par\vspace{4pt}
+    {\footnotesize Fonte: Medição automatizada via Hardhat Gas Reporter (2026).}
+\end{table}
+
+Considerando um cenário hipotético de taxa base de \texttt{10 Gwei} na rede principal Ethereum, uma transferência média de \texttt{ACAD} (\texttt{57.452 gas}) custaria aproximadamente \texttt{0,0005745 ETH}, valor alinhado ao padrão de contratos ERC-20 otimizados. Na testnet \textit{Ethereum Sepolia}, todas as implantações e interações foram executadas sem custo financeiro real utilizando Sepolia ETH obtido via faucet.
+
+% ==============================================================================
+% 5. TESTES E EVIDÊNCIAS
+% ==============================================================================
+\section{Testes e Evidências}
+
+\subsection{Testes Automatizados (Hardhat + Chai)}
+
+A suíte de testes unitários em \texttt{\small contracts/\allowbreak test/\allowbreak AcadCoin.test.js} executou \textbf{11 cenários automatizados} com \textbf{100\% de aprovação (11/11)}, validando integralmente o contrato antes do deploy em testnet:
+
+\begin{enumerate}
+    \item Validação dos metadados ERC-20 (\texttt{\small AcadCoin}, \texttt{\small ACAD}, 18 decimais, \texttt{\small INITIAL\_SUPPLY}, \texttt{\small MAX\_SUPPLY} e \texttt{\small owner}).
+    \item Transferência válida entre contas com emissão do evento \texttt{\small Transfer} e atualização dos saldos via \texttt{\small balanceOf}.
+    \item Rejeição de transferência acima do saldo disponível (\texttt{\small ERC20InsufficientBalance}).
+    \item Emissão (\texttt{\small mint}) pelo \texttt{\small owner} com incremento de saldo e \texttt{\small totalSupply}.
+    \item Bloqueio de \texttt{\small mint} por usuários não autorizados (\texttt{\small OwnableUnauthorizedAccount}).
+    \item Bloqueio de \texttt{\small mint} que ultrapasse o teto rígido \texttt{\small MAX\_SUPPLY}.
+    \item Queima voluntária (\texttt{\small burn}) com redução proporcional do saldo e do \texttt{\small totalSupply}.
+    \item Bloqueio total de transferências durante o estado \texttt{\small paused} (\texttt{\small EnforcedPause}) e liberação após \texttt{\small unpause}.
+    \item Bloqueio de chamada da função \texttt{\small pause} por contas não administradoras.
+    \item Bloqueio de envio e recebimento para contas inseridas na \texttt{\small blacklist}, com restabelecimento após remoção.
+    \item Proteção impedindo que o \texttt{\small owner} inclua o próprio endereço na \texttt{\small blacklist}.
+\end{enumerate}
+
+\subsection{Evidências em Testnet (Ethereum Sepolia)}
+
+O contrato \texttt{AcadCoin} foi implantado com sucesso na rede \textit{Ethereum Sepolia} no endereço \texttt{\footnotesize 0x9B5A16E90ecf29774D454B945504999065f71207} (bloco \texttt{12263523}), conforme transação de deploy \texttt{\footnotesize 0xca8bacfe...386e53} verificável publicamente no Sepolia Etherscan. A Figura~\ref{fig:etherscan_contrato} apresenta a página pública do contrato com o rastreador do token \texttt{AcadCoin (ACAD)}, a Figura~\ref{fig:etherscan_tx} detalha a transação de criação do contrato e a cunhagem inicial de \texttt{1.000.000 ACAD}, e a Figura~\ref{fig:dashboard} exibe a interface Web3 desenvolvida em React integrada à MetaMask.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Página do contrato AcadCoin (ACAD) na testnet Ethereum Sepolia (Etherscan)}
+    \label{fig:etherscan_contrato}
+    \includegraphics[width=0.90\textwidth]{prints/etherscan_contrato.png}
+    \par\vspace{4pt}
+    {\footnotesize Fonte: Captura de tela do Sepolia Etherscan (2026).}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Detalhes da transação de deploy e cunhagem inicial de 1.000.000 ACAD no Sepolia Etherscan}
+    \label{fig:etherscan_tx}
+    \includegraphics[width=0.90\textwidth]{prints/etherscan_deploy_tx.png}
+    \par\vspace{4pt}
+    {\footnotesize Fonte: Captura de tela do Sepolia Etherscan (2026).}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Dashboard Web3 AcadCoin (ACAD) com cards de saldo, transferência, burn e painel administrativo}
+    \label{fig:dashboard}
+    \includegraphics[width=0.90\textwidth]{prints/dashboard.png}
+    \par\vspace{4pt}
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{figure}
+
+% ==============================================================================
+% 6. CONSIDERAÇÕES FINAIS
+% ==============================================================================
+\section{Considerações Finais}
+
+O desenvolvimento do \textbf{AcadCoin (ACAD)} permitiu aplicar de ponta a ponta os conceitos fundamentais da arquitetura Web3: escrita de smart contracts seguros em Solidity sobre o padrão ERC-20 com OpenZeppelin, definição de Tokenomics coerente com um caso de uso real, automação de testes e medição de Gas com Hardhat, implantação real na testnet Ethereum Sepolia e construção de uma interface moderna integrada à MetaMask. A arquitetura modular adotada possibilita futuras evoluções, como módulos de \textit{staking} acadêmico ou governança estudantil via DAO.
+
+% ==============================================================================
+% REFERÊNCIAS (ABNT NBR 6023)
+% ==============================================================================
+\section*{Referências}
+\addcontentsline{toc}{section}{Referências}
+
+\begin{flushleft}
+\singlespacing\small
+\setlength{\parskip}{6pt}
+
+ETHEREUM FOUNDATION. \textbf{ERC-20: Token Standard (EIP-20)}. 2015. Disponível em: \url{https://eips.ethereum.org/EIPS/eip-20}. Acesso em: 03 dez. 2026.
+
+ETHERS.JS. \textbf{ethers v6 Documentation}. 2024. Disponível em: \url{https://docs.ethers.org/v6/}. Acesso em: 03 dez. 2026.
+
+NOMIC FOUNDATION. \textbf{Hardhat Documentation}: Ethereum development environment for professionals. 2024. Disponível em: \url{https://hardhat.org/docs}. Acesso em: 03 dez. 2026.
+
+OPENZEPPELIN. \textbf{OpenZeppelin Contracts v5.x Documentation}. 2024. Disponível em: \url{https://docs.openzeppelin.com/contracts/5.x/}. Acesso em: 03 dez. 2026.
+
+SOLIDITY. \textbf{Solidity Documentation v0.8.24}. 2024. Disponível em: \url{https://docs.soliditylang.org/}. Acesso em: 03 dez. 2026.
+\end{flushleft}
+
+\end{document}

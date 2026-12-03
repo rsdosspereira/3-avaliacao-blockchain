@@ -57,6 +57,7 @@ O **AcadCoin (`ACAD`)** é um token digital ERC-20 original voltado ao engajamen
 
 ## Dados do Deploy (Ethereum Sepolia)
 
+- **Repositório GitHub:** https://github.com/rsdosspereira/3-avaliacao-blockchain
 - **Endereço do Contrato:** `0x9B5A16E90ecf29774D454B945504999065f71207`
 - **Hash do Deploy:** `0xca8bacfe1298908595737628ff7bb976cf10485c5fa824f66ef34dbfaf386e53`
 - **Bloco:** `12263523`

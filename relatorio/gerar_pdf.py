@@ -24,7 +24,7 @@ def build_pdf():
         topMargin=2.0 * cm,
         bottomMargin=2.0 * cm,
         title="Relatório Técnico — AcadCoin (ACAD)",
-        author="Disciplina Blockchain, Smart Contracts e Web3",
+        author="Rubens Soares dos Santos Pereira",
     )
 
     styles = getSampleStyleSheet()
@@ -115,15 +115,15 @@ def build_pdf():
 
     meta_data = [
         ["Disciplina", "Blockchain, Smart Contracts e Web3"],
-        ["Autor(es)", "[Preencher seu nome / dupla]"],
-        ["Instituição / Curso", "[Preencher instituição / curso]"],
+        ["Autor", "Rubens Soares dos Santos Pereira"],
+        ["Instituição / Curso", "Universidade Estadual do Piauí (UESPI) — Bacharelado em Ciência da Computação"],
         ["Token / Padrão", "AcadCoin (ACAD) — ERC-20 (OpenZeppelin v5)"],
         ["Rede de Deploy", "Ethereum Sepolia (Chain ID: 11155111)"],
         ["Endereço do Contrato", "0x9B5A16E90ecf29774D454B945504999065f71207"],
         ["Hash do Deploy", "0xca8bacfe1298908595737628ff7bb976cf10485c5fa824f66ef34dbfaf386e53"],
         ["Bloco de Confirmação", "12263523 (Ethereum Sepolia)"],
         ["Link Etherscan", "https://sepolia.etherscan.io/address/0x9B5A16E90ecf29774D454B945504999065f71207"],
-        ["Repositório GitHub", "[Preencher link do repositório GitHub]"],
+        ["Repositório GitHub", "https://github.com/rsdosspereira/3-avaliacao-blockchain"],
     ]
     meta_table = Table(meta_data, colWidths=[4.5 * cm, 12.5 * cm])
     meta_table.setStyle(

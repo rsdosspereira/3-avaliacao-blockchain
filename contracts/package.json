@@ -1,0 +1,26 @@
+{
+  "name": "acadcoin-contracts",
+  "version": "1.0.0",
+  "description": "Smart contract ERC-20 AcadCoin (ACAD) com Mint, Burn, Pause e Blacklist",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:gas": "REPORT_GAS=true hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verify:sepolia": "hardhat verify --network sepolia"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "2.0.7",
+    "@nomicfoundation/hardhat-ethers": "3.0.6",
+    "@nomicfoundation/hardhat-verify": "2.0.9",
+    "chai": "4.4.1",
+    "ethers": "6.13.4",
+    "hardhat": "2.22.10",
+    "hardhat-gas-reporter": "2.2.0"
+  }
+}

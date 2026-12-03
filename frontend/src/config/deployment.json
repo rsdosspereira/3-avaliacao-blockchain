@@ -1,0 +1,13 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contractName": "AcadCoin",
+  "symbol": "ACAD",
+  "contractAddress": "0x9B5A16E90ecf29774D454B945504999065f71207",
+  "deployer": "0xbe1dCBeEf730c2e31FCABbD046F976EdEb46df7D",
+  "txHash": "0xca8bacfe1298908595737628ff7bb976cf10485c5fa824f66ef34dbfaf386e53",
+  "blockNumber": 12263523,
+  "gasUsed": "7125777",
+  "explorerUrl": "https://sepolia.etherscan.io/address/0x9B5A16E90ecf29774D454B945504999065f71207",
+  "deployedAt": "2026-12-03T14:16:39.616Z"
+}

@@ -6,6 +6,7 @@ node_modules/
 contracts/.env
 frontend/.env
 frontend/.env.local
+ROTEIRO_VIDEO.md
 
 # Hardhat build e cache
 contracts/cache/

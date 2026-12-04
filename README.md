@@ -28,7 +28,6 @@ O **AcadCoin (`ACAD`)** é um token digital ERC-20 original voltado ao engajamen
 │   └── package.json
 ├── relatorio/                 # Fonte do relatório técnico
 ├── relatorio.pdf              # Relatório técnico completo (PDF)
-├── ROTEIRO_VIDEO.md           # Roteiro para o vídeo demonstrativo (até 5 min)
 └── README.md
 ```
 
